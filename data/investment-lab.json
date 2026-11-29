@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-29",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -1696,6 +1696,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224495873280",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjExMjhfMzgg/MDAxNzk1ODQyNjgxNDIz.Mosg4MxXEgATpWA7h-G7rYOdrAvMpAFSuB2HWZ6gEj8g.wXfXqAQvXcvHjHQga-QTOJUP8oLHFbJiN2q4Zc-ADF0g.JPEG/account_original.jpg?type=s3"
+    },
+    {
+      "id": "2026-11-29-sun-kr-superma-62",
+      "date": "2026-11-29",
+      "title": "[게만아 투자 실험실 - 일] +36만원(+0.54%) 대표 연금계좌 파이썬 시스템 투자 62차 운용 체크",
+      "summary": "일주일 간 실계좌 평가금 변화",
+      "threads_text": "[게만아 투자 실험실 · 일]\n대표 연금계좌 파이썬 시스템 투자 62차\n\n일주일 간 실계좌 평가금 변화\n68,113,729원 → 68,728,399원\n평가금 +364,670원(+0.54%)\n\n현재까지 기록된 실계좌 최대 낙폭 MDD 약 -11.7%\n\n현재 대부분 현금 보유 상태네요. :)\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "국내주식",
+        "자산배분",
+        "연금",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224496673318",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjExMjlfMjUw/MDAxNzk1OTEzNTU1MzU2.KPaKgzRdG77Bszitn16z9s0gILuJ8IN8QXVhjElslq8g.KH7ADltCRe8bWqrbQ-uUVnfoHacnG5qJM8NRytdgo44g.PNG/weekly_chart.png?type=s3"
     }
   ]
 }
