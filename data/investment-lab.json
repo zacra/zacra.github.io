@@ -1921,6 +1921,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224507134552",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMDdfMjg3/MDAxNzk2NjEyNzA0NDUx.AXDWs0ScIIgIVXjewIu3paaHpjI3DlaOx9dWDKlXaoQg.fkr4uXxe8WpoCUwv1nWzJJzRrzdyYJMvMwEetJxWyZ4g.PNG/bt_chart.png?type=s3"
+    },
+    {
+      "id": "2026-12-07-mon-bots5-duel-14",
+      "date": "2026-12-07",
+      "title": "[게만아 투자 실험실 - 월] 100만원씩 맡긴 주식 단타 자동매매 봇 5개 대결! 14주차 성적표",
+      "summary": "1위 NEW LS 1,026,645원(+0.68%)",
+      "threads_text": "[게만아 투자 실험실 · 월]\n주식 단타 봇 5개 대결 14주차\n\n이번 주 총평가 순위 (괄호는 주간 증감률)\n1위 NEW LS 1,026,645원(+0.68%)\n2위 V4 KB 991,085원(+0.00%)\n3위 V1 한투 969,594원(+0.17%)\n4위 V2 키움 966,132원(+2.05%)\n5위 V3 DB 949,813원(-1.36%)\n\nNEW·V4 순위는 그대로고, V2가 반등해 V3를 제쳤네요 :)\n다섯 계좌 모두 이번 주는 현금 보유입니다.\n\n증권사 API를 활용해 각기 다른 전략으로 대결!\n일주일에 한 번씩 결과를 계속 기록하고 있습니다. :)\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "국내주식",
+        "전략대결",
+        "실계좌",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224507490004",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMDdfMjA3/MDAxNzk2NjI3ODIxMDAw.-KeZKAFQrThQ9MVVqYATv47PK7N5gu7GbhDE2NiZyigg.MD-JfrhLDRZkmHwlKd57FsFDF4CKkdDeialmRxLjuJgg.PNG/new_chart.png?type=s3"
     }
   ]
 }
