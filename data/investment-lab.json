@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -1906,6 +1906,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224505847075",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMDZfMjgz/MDAxNzk2NTIzNjE0OTc5.ATU7j0yHJe-_5q6sTqLecqRjZM31Xy0B1vWK1xR9ZO0g.UtrrdH60fEBP3GWD2TPcJqJFS5zhdaCSyzrC71MQoGAg.PNG/bt_cagr.png?type=s3"
+    },
+    {
+      "id": "2026-12-07-mon-tqqq-soxl-46",
+      "date": "2026-12-07",
+      "title": "[게만아 투자 실험실 - 월] -6만원(-1.81%) QLD 중심 떨사오팔 전략 스마트 스플릿 자동매매 46차 체크",
+      "summary": "평가금 -59,372원(-1.81%) · 현재까지 기록된 누적 수익률 약 +8%",
+      "threads_text": "[게만아 투자 실험실 · 월]\nQLD 중심 떨사오팔 스마트 스플릿 46차\n\n일주일 간 실계좌 평가금 변화\n3,287,493원 → 3,228,121원\n평가금 -59,372원(-1.81%)\n\n현재까지 기록된 누적 수익률 약 +8%\n아직 하락장으로 판단해 100% 현금보유 구간이네요 :)\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "미국주식",
+        "스마트스플릿",
+        "실계좌",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224507134552",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMDdfMjg3/MDAxNzk2NjEyNzA0NDUx.AXDWs0ScIIgIVXjewIu3paaHpjI3DlaOx9dWDKlXaoQg.fkr4uXxe8WpoCUwv1nWzJJzRrzdyYJMvMwEetJxWyZ4g.PNG/bt_chart.png?type=s3"
     }
   ]
 }
