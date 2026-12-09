@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -1981,6 +1981,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224509882428",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMDlfNzAg/MDAxNzk2NzkyOTM0NjAw.NyAY2Tme_W-t8fY5bG6yu4K0DwkpRFiexu2VkGosPIYg.ua-xY9Ydv6py6Vb4IWcWLTSW_TsL_eb5VELrz1eIEIUg.PNG/bt_personal_mix.png?type=s3"
+    },
+    {
+      "id": "2026-12-09-wed-snow-kr-isa-64",
+      "date": "2026-12-09",
+      "title": "[게만아 투자 실험실 - 수] +13만원(+0.25%) ISA계좌 파이썬 자동매매 운용 64차 체크",
+      "summary": "평가금 +132,313원(+0.25%) · 현재까지 기록된 누적 수익률 약 +13%, 최대 낙폭 MDD 약 -16%",
+      "threads_text": "[게만아 투자 실험실 · 수]\nISA계좌 파이썬 자동매매 운용 64차\n\n일주일 간 실계좌 평가금 변화\n52,004,005원 → 52,136,318원\n평가금 +132,313원(+0.25%)\n\n현재까지 기록된 누적 수익률 약 +13%, 최대 낙폭 MDD 약 -16%\n\n조금씩 반등하는 흐름이 이어지고 있어요 :)\n여러 전략을 ISA 한 계좌에서 나눠 운용하며 매주 결과를 기록합니다.\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "국내주식",
+        "ISA",
+        "실계좌",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224510188293",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMDlfMjkw/MDAxNzk2ODA2MTM0NjQ4.ltG6c4biQpHVz5SEK-zUf3um89ilbZ3BsdPuIQE42Gsg.D1-4fxCuBs69F1hFZ7RPAdXugJND5DNkxrPsjnr9DwMg.PNG/bt_chart.png?type=s3"
     }
   ]
 }
