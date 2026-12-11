@@ -196,3 +196,41 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.
 .step-d>summary h3{margin:6px 0}.step-toggle{flex:0 0 auto;font-size:.82rem;font-weight:700;color:var(--brand);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .step-d[open] .step-toggle{font-size:0}.step-d[open] .step-toggle::after{content:'접기';font-size:.82rem}
 .step-d .step-body{margin-top:10px}
+
+/* 글 페이지 카드형 레이아웃 (텍스트는 그대로, 보이는 형식만 정리) */
+main.article{max-width:980px}
+main.article>.lead,main.article>.hero .lead,main.article>p.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:0 16px 16px 0;padding:16px 20px;font-size:1.1rem}
+main.article section:not([class]){background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:18px 0;box-shadow:0 4px 16px rgba(20,30,40,.04);scroll-margin-top:84px}
+main.article section:not([class])>h2:first-child,main.article section.notice>h2:first-child,main.article section.callout>h2:first-child{margin-top:0}
+main.article section:not([class])>h2{font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.45}
+main.article section:not([class])>h2:not(:has(.h2-no))::before{content:"";display:inline-block;width:6px;height:1.05em;border-radius:6px;vertical-align:-.14em;margin-right:10px;background:linear-gradient(180deg,var(--accent),#2c5fd6)}
+main.article section:not([class]):has(>.grid,>.compare,>.term-list,>.pillar-grid,>.trouble){background:transparent;border:0;box-shadow:none;padding:0 2px}
+.h2-no{position:relative;display:inline-flex;vertical-align:.08em;margin-right:.35em;align-items:center;justify-content:center;min-width:1.75em;height:1.75em;padding:0 .3em;border-radius:12px;background:var(--brand);color:#fff;font-size:.82em;font-weight:900;line-height:1}
+.h2-no .dot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+main.article section p,main.article section li{max-width:76ch}
+main.article section:not([class])>ol{list-style:none;counter-reset:ol;padding:0;margin:14px 0;display:grid;gap:8px}
+main.article section:not([class])>ol>li{counter-increment:ol;position:relative;background:#f7f9fa;border:1px solid #e8ecef;border-radius:12px;padding:10px 14px 10px 50px;margin:0;max-width:none}
+main.article section:not([class])>ol>li::before{content:counter(ol);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+main.article section:not([class])>ul:not([class]){padding-left:0;list-style:none}
+main.article section:not([class])>ul:not([class])>li{position:relative;padding-left:20px;margin:.45em 0}
+main.article section:not([class])>ul:not([class])>li::before{content:"";position:absolute;left:3px;top:.68em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+main.article ul.check{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+main.article ul.check>li{background:var(--soft);border-radius:12px;padding:10px 14px 10px 40px;position:relative;margin:0;max-width:none}
+main.article ul.check>li::before{content:"✓";position:absolute;left:14px;top:10px;color:var(--accent);font-weight:900}
+main.article ul.check>li::marker{content:none}
+p.more-links,main.article section p.more-links{max-width:none;font-size:0;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+p.more-links a{font-size:.9rem;line-height:1.4;font-weight:700;text-decoration:none;color:#0f5f58;background:var(--soft);border:1px solid #cfe7e4;border-radius:999px;padding:6px 13px}
+p.more-links a:hover{background:#dff1ee}
+main.article .notice,main.article .callout{border-radius:20px}
+main.article nav.notice h2{font-size:1.1rem;margin-bottom:6px}
+main.article .table-wrap{border-radius:14px}
+@media(max-width:760px){main.article section:not([class]){padding:18px 16px;border-radius:16px}main.article ul.check{grid-template-columns:1fr}main.article>.lead,main.article>.hero .lead,main.article>p.lead{font-size:1.02rem;padding:14px 16px}main.article section:not([class])>ol>li{padding-left:46px}}
+main.article section:not([class])>:last-child,main.article section.notice>:last-child,main.article section.callout>:last-child{margin-bottom:0}
+main.article section.notice>h2,main.article section.callout>h2,main.article nav.notice>h2{font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.45}
+@media(max-width:760px){.link-list.symptom-list{display:flex!important;flex-wrap:wrap;gap:6px}.link-list.symptom-list a{display:inline-block;padding:6px 11px;border-radius:999px;font-size:.86rem;line-height:1.4}}
+.faq summary{list-style:none;position:relative;padding:2px 30px 2px 38px}.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font-size:.85rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.faq summary::after{content:"+";position:absolute;right:2px;top:-2px;font-size:1.3rem;font-weight:700;color:var(--accent)}.faq details[open]>summary::after{content:"−"}
+.faq details>:not(summary){margin-left:38px}
+main.article .faq>h2::before{content:"";display:inline-block;width:6px;height:1.05em;border-radius:6px;vertical-align:-.14em;margin-right:10px;background:linear-gradient(180deg,var(--accent),#2c5fd6)}
+@media(max-width:560px){.faq details>:not(summary){margin-left:0}}
