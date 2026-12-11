@@ -179,3 +179,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.
 @media(max-width:820px){.home-hero{grid-template-columns:1fr}.hero-anim{max-width:440px}.home-pkg{padding:18px}}
 .link-list.link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.link-list.link-grid a{margin:0}
 @media(max-width:820px){.link-list.link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.link-list.link-grid{grid-template-columns:1fr}}
+.pkg-band{margin:34px 0 18px;padding:26px 24px;border-radius:22px;color:#fff;background:linear-gradient(125deg,#0f3f4a,#0f6a66 55%,#2c5fd6)}.pkg-band .eyebrow{color:#bfeee9}.pkg-band h2{margin:.2em 0 .3em;color:#fff}.pkg-band p{color:#e6f4f2}.pkg-band .actions{margin-top:12px}
+.btn.light{background:#fff;color:#0f3f4a;border-color:#fff}.btn.ghost-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}.btn.ghost-light:hover{background:rgba(255,255,255,.12)}
+.tldr{margin:18px 0;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line)}.tldr h2{margin-top:0;font-size:1.25rem}
+.fold-group h2{margin-bottom:10px}.sec-fold{margin:8px 0}.sec-fold>summary{font-weight:800;font-size:1.02rem}
