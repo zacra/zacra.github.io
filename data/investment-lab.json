@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -2131,6 +2131,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224515885163",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMTRfMjUz/MDAxNzk3MjM1NjgzMTIy.lzKQffizyHSqIeauz_fso8Q0RIDorZxJweoNAY6Fys0g.UNrQDpy8PX68hUnsPcE_NFL2p31oHUbz4s9byM0VzQ4g.PNG/new_chart.png?type=s3"
+    },
+    {
+      "id": "2026-12-15-tue-stablecoin-ttasopal-65",
+      "date": "2026-12-15",
+      "title": "[게만아 투자 실험실 - 화] +1만원(+0.15%) 테더(USDT), 유에스디코인(USDC) 스테이블 코인 떨사오팔 자동매매 전략 65차 체크",
+      "summary": "평가금 +10,953원(+0.15%) · 현재까지 기록된 누적 수익률 약 +5%",
+      "threads_text": "[게만아 투자 실험실 · 화]\n테더 파이썬 자동매매 슈퍼 스플릿 65차\n\n일주일 간 실계좌 평가금 변화\n7,374,630원 → 7,385,583원\n평가금 +10,953원(+0.15%)\n\n현재까지 기록된 누적 수익률 약 +5%\n\n이번주도 스테이블 코인 대상으로 떨사오팔 매매를 이어갔습니다 :)\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "코인",
+        "스마트스플릿",
+        "실계좌",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224516726892",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMTVfODQg/MDAxNzk3Mjk1MTk1ODAw.cCEURv3K4pFgvyn0cwk013FMAouTe9SS2E6vWj6MNOMg.Ia6WFjo9KwVi_LeB-4AIxtdAnt9gHGlo2bAUfsmXczIg.JPEG/fee0_original.jpg?type=s3"
     }
   ]
 }
