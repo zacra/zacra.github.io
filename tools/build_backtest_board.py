@@ -113,6 +113,8 @@ STYLE = """<style>
 .bb-update .bb-month small{display:block;font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
 .bb-update dl{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0}.bb-update dl div{min-width:120px}
 .bb-update dt{font-size:.75rem;color:var(--muted);font-weight:700}.bb-update dd{margin:0;font-weight:800;font-size:.98rem}
+.bb-live{background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:14px 18px;margin:12px 0 6px}.bb-live p{margin:0 0 8px}.bb-live .small-note{margin:0}
+.bb-live-links{display:flex;flex-wrap:wrap;gap:8px}
 .bb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
 .bb-tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:800;font-size:.95rem;cursor:pointer;color:#333}
 .bb-tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -261,6 +263,76 @@ def summary_cards(pkg: list[dict], sma: list[dict], base: list[dict]) -> str:
     return '<div class="bb-sum">' + "".join(cards) + "</div>"
 
 
+
+IMG_FILE = ROOT / "assets" / "backtest-board" / "board.webp"
+FONT_CANDIDATES = [Path.home() / "Documents" / "BMJUA_ttf.ttf", Path("/System/Library/Fonts/AppleSDGothicNeo.ttc")]
+
+
+def make_image(d: dict, pkg: list[dict], sma: list[dict], base: list[dict]) -> bool:
+    """카탈로그 · 패키지 페이지에 넣는 요약 그림(9선 그림과 같은 모양). 매달 페이지와 함께 다시 만든다."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        print("경고: Pillow 가 없어 요약 그림을 만들지 않았습니다")
+        return False
+    font_path = next((f for f in FONT_CANDIDATES if f.exists()), None)
+    if font_path is None:
+        print("경고: 한글 글꼴이 없어 요약 그림을 만들지 않았습니다")
+        return False
+    F = lambda n: ImageFont.truetype(str(font_path), n)
+    W, X0, X1, RH = 1800, 76, 1724, 92
+    groups = [("패키지 대표 전략 (칼마 순)", pkg), ("슈퍼 이동평균 예시 포트폴리오", sorted(sma, key=lambda x: -x["calmar"])), ("비교 기준", base)]
+    H = 360 + 80 + sum(64 + RH * len(g) for _, g in groups if g) + 180
+    im = Image.new("RGB", (W, H), "white")
+    dr = ImageDraw.Draw(im)
+    dark, muted, red, blue, gold, soft = "#1f2430", "#6b7280", "#d93025", "#1f5fd1", "#b7791f", "#f3f4f8"
+    dr.text((90, 60), "게만아 전략 백테스트 비교판", font=F(62), fill=dark)
+    tw = dr.textlength("게만아 전략 백테스트 비교판", font=F(62))
+    badge = f"{month_label(d['updated'])} 갱신"
+    bw = dr.textlength(badge, font=F(34)) + 44
+    dr.rounded_rectangle((90 + tw + 28, 66, 90 + tw + 28 + bw, 126), radius=30, fill="#0f766e")
+    dr.text((90 + tw + 50, 77), badge, font=F(34), fill="white")
+    dr.text((90, 160), f"같은 기간 {kdate(d['start'])} ~ {kdate(d['end'])} (미국장 {d['bars']:,}거래일), 매매마다 비용 0.15%, 세금 제외", font=F(34), fill=muted)
+    dr.text((90, 210), "칼마 지수 = 연복리 수익률 / 최대 낙폭(MDD).  1을 넘으면 낙폭보다 1년 수익이 큽니다", font=F(34), fill=muted)
+    y = 270
+    cols = [(110, "번호", "l"), (240, "전략", "l"), (1040, "대상", "l"), (1345, "연복리", "r"), (1525, "MDD", "r"), (1690, "칼마", "r")]
+    dr.rounded_rectangle((X0, y, X1, y + 74), radius=14, fill=dark)
+    for x, t, a in cols:
+        w = dr.textlength(t, font=F(34))
+        dr.text((x - w if a == "r" else x, y + 18), t, font=F(34), fill="white")
+    y += 74 + 16
+    for gname, g in groups:
+        if not g:
+            continue
+        dr.text((90, y + 14), gname, font=F(32), fill="#0f766e")
+        y += 64
+        for i, x in enumerate(g):
+            if i % 2 == 0:
+                dr.rounded_rectangle((X0, y, X1, y + RH - 6), radius=12, fill=soft)
+            cy = y + (RH - 6) / 2
+            num = x["num"] if x["num"] not in ("S", "") else ""
+            title = x["title"] if x["group"] != "super" else x["title"] + " (슈퍼 이동평균)"
+            title = title.replace("·", ", ")  # 주아체는 가운뎃점이 빈칸으로 찍힘
+            fs = 40 if dr.textlength(title, font=F(40)) < 800 else 34
+            row = [(110, num, F(42), dark, "l"), (240, title, F(fs), dark, "l"), (1040, x["market"], F(30), muted, "l"),
+                   (1345, pct(x["cagr"]), F(44), red, "r"), (1525, pct(x["mdd"]), F(44), blue, "r"),
+                   (1690, f"{x['calmar']:.2f}", F(44), gold if x["calmar"] >= 2 else dark, "r")]
+            for px, t, f, c, a in row:
+                if not t:
+                    continue
+                w = dr.textlength(t, font=f)
+                dr.text((px - w if a == "r" else px, cy), t, font=f, fill=c, anchor="lm" if a == "l" else "lm")
+            y += RH
+    y += 20
+    dr.line((X0, y, X1, y), fill="#d9dde3", width=3)
+    dr.text((90, y + 34), "그래프와 전체 표는 zacra.github.io/backtest-board.html", font=F(38), fill=dark)
+    dr.text((90, y + 100), "각 백테스트 파일의 기본 설정 그대로(바꾼 것은 기간, 비용, 이름에 적은 레버리지). MDD는 매일 평가금 기준.", font=F(28), fill=muted)
+    dr.text((90, y + 142), "과거 백테스트 결과이며 앞으로의 수익을 보장하지 않습니다. 매달 같은 목록으로 다시 계산합니다.", font=F(28), fill=muted)
+    IMG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    im.save(IMG_FILE, "WEBP", quality=90, method=6)
+    print(f"요약 그림: {IMG_FILE.relative_to(ROOT)} ({W}x{H})")
+    return True
+
 def main() -> None:
     d = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     items = d["items"]
@@ -290,6 +362,9 @@ def main() -> None:
 <div><dt>갱신한 날</dt><dd>{kdate(updated)}</dd></div>
 <div><dt>다음 갱신</dt><dd>{next_month(updated)}</dd></div>
 </dl></div>
+<div class="bb-live"><p><b>여기 나온 전략은 제가 직접 투자하고 있습니다.</b> 실제 계좌를 매일 블로그에 공개하고 있으니, 백테스트 숫자와 함께 실제 운용 모습도 확인해 보세요.</p>
+<p class="bb-live-links"><a class="btn" href="/investment-lab.html">투자 실험실 (실계좌 매일 기록) →</a><a class="btn" href="https://m.site.naver.com/1TgXn" target="_blank" rel="noopener noreferrer">월간 결산 보기 →</a></p>
+<p class="muted small-note">※ 공개 계좌는 여러 전략과 운용 조건이 함께 반영된 개인 투자 사례라, 이 비교판의 백테스트 숫자와 같지 않으며 미래 수익을 보장하지 않습니다.</p></div>
 
 <section id="chart"><h2 style="margin-top:1.4em">그래프로 먼저 보기</h2>
 <div class="bb-tabs" role="tablist" aria-label="그래프 묶음">
@@ -352,6 +427,7 @@ def main() -> None:
     page = head.format(title=esc(TITLE), desc=esc(DESC), url=URL, ogt=esc(OG_TITLE), ogd=esc(OG_DESC), jsonld=jsonld)
     page = page.replace("</head>", STYLE + "</head>", 1) + body + BS.FOOT.format(date=updated)
     PAGE_FILE.write_text(page, encoding="utf-8")
+    make_image(d, pkg, sma, base)
 
     if SITEMAP_FILE.exists():
         sm = SITEMAP_FILE.read_text(encoding="utf-8")
