@@ -147,9 +147,11 @@ STYLE = """<style>
 SCRIPT = r"""<script>
 (function(){
 var D=JSON.parse(document.getElementById('bb-data').textContent);
-var COLORS=['#0f766e','#c2410c','#1d4ed8','#9333ea','#b45309','#0891b2','#be123c','#4d7c0f','#7c3aed','#0369a1','#a16207','#db2777','#15803d','#6b7280','#991b1b','#334155'];
+var COLORS=['#0f766e','#ea580c','#2563eb','#9333ea','#a16207','#06b6d4','#e11d48','#65a30d','#db2777','#1e3a8a','#7f1d1d','#c026d3','#15803d','#f59e0b','#64748b'];
+var SCOL=['#1d4ed8','#b45309','#be185d','#16a34a'];
 var items=D.items, on={}, byId={};
-items.forEach(function(x,i){x.color=x.group==='baseline'?'#4b5563':COLORS[i%COLORS.length];byId[x.id]=x;x.T=x.curve.map(function(p){return t(p[0]);});});
+var ci=0,si=0;
+items.forEach(function(x){x.color=x.group==='baseline'?'#4b5563':(x.group==='super'?SCOL[si++%SCOL.length]:COLORS[ci++%COLORS.length]);byId[x.id]=x;x.T=x.curve.map(function(p){return t(p[0]);});});
 var PRESET={
   super:items.filter(function(x){return x.group==='super'||x.group==='baseline';}).map(function(x){return x.id;}),
   pkg:items.filter(function(x){return x.group==='package'||x.group==='baseline';}).map(function(x){return x.id;}),
