@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -2326,6 +2326,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224525484954",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjFfMTEw/MDAxNzk3ODQyNzg3ODA2.LBain0PxbSyGw-mWDp69tHbSIWYysYrFNAJMP_KST8wg.o4adQO7c39gqU7u30nzhiwuJNNCYjieTMnuCpYcMtnQg.PNG/ranking_week16.png?type=s3"
+    },
+    {
+      "id": "2026-12-22-tue-coinone-bots3-15",
+      "date": "2026-12-22",
+      "title": "[게만아 투자 실험실 - 화] +0원(+0.00%) 비트코인 이더리움 안전전략 15차 체크",
+      "summary": "평가금 +0원(+0.00%) · 현재까지 기록된 누적 수익률 약 +2%, 최대 낙폭 MDD 약 -1%",
+      "threads_text": "[게만아 투자 실험실 · 화]\n비트코인 이더리움 안전전략 15차\n\n일주일 간 실계좌 평가금 변화\n2,978,814원 → 2,978,814원\n평가금 +0원(+0.00%)\n\n현재까지 기록된 누적 수익률 약 +2%, 최대 낙폭 MDD 약 -1%\n\n이런 약세 구간에서는\n현금 100%로 쉬어가는 게 최상책이죠 :)\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "코인",
+        "전략대결",
+        "실계좌",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224526545647",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjJfMTAz/MDAxNzk3OTAxMjU0MDcz.SKYazEP2lyJX0-7zZZxmlqvB8i4_Pj2D8_eAzDIt8wgg.Odun20u9yP4NtX61pr9V7o2HUNoz9xddQLEAZQXZMu8g.PNG/chart_safe.png?type=s3"
     }
   ]
 }
