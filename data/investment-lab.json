@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -2401,6 +2401,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224528512800",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjNfMjQ0/MDAxNzk4MDMyMDE2NDcw.z_g9R9R0W6iTFxtIq1LfoYTHAi66jIeDZdigPah7ZVIg.TdpCaQ2SuSnEAk5pBlLWCXAep8pkKVm4O8lHh4EtqO8g.PNG/bt_cagr.png?type=s3"
+    },
+    {
+      "id": "2026-12-24-thu-upbit-66",
+      "date": "2026-12-24",
+      "title": "[게만아 투자 실험실 - 목] +1만원(+0.03%) 비트코인 업비트 파이썬 자동매매 66차 체크",
+      "summary": "평가금 +14,902원(+0.03%) · 현재까지 기록된 누적 수익률 약 −8%",
+      "threads_text": "[게만아 투자 실험실 · 목]\n비트코인 업비트 파이썬 자동매매 66차\n\n일주일 간 실계좌 평가금 변화\n43,042,191원 → 43,057,093원\n평가금 +14,902원(+0.03%)\n\n현재까지 기록된 누적 수익률 약 −8%\n\n이번 주도 현금 100% 상태로 관망 중입니다.\n백테스트를 보면 동일비중 단순보유와 그래프가 극과 극을 보여주네요 :)\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "코인",
+        "실계좌",
+        "결산",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224529251126",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjRfMTUy/MDAxNzk4MDg0MzExNzY1.EHF4lD2JsTcBhdhxfDU5Q3B3uLPUXD1F1GcXdQPhqfcg.fNgRrfKFMw2Is-dZRSuoe2TOL_2lNh9vbxW93Pr1Wrcg.PNG/ma_chart.png?type=s3"
     }
   ]
 }
