@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -2446,6 +2446,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224530445450",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjVfMTQ5/MDAxNzk4MTYxODcxMTkw.AaLZflhiv0nfu0RF6-NHF6e18rTKtapE62EfF5_KA4Eg.AuhkmIJkTGthMVMA8uwZ_4iVBNDiRNramIS3QXhLtm8g.PNG/bt_chart.png?type=s3"
+    },
+    {
+      "id": "2026-12-26-sat-lev-inv-60",
+      "date": "2026-12-26",
+      "title": "[게만아 투자 실험실 - 토] -2만원(-0.70%) 레버리지 ETF 파이썬 자동매매 전략 60차 체크!",
+      "summary": "현재까지 기록된 누적 수익률 약 +8%",
+      "threads_text": "[게만아 투자 실험실 · 토]\n레버리지 ETF 위아래 변동성 돌파 60차\n\n일주일 간 실계좌 확정손익\n게만아 패키지 32번 -18,199원 (ISA 5% 배정금 대비 -0.70%)\n\n현재까지 기록된 누적 수익률 약 +8%\n\n이번 주에는 소폭 조정이 있었네요.\n\n※ 확정손익 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "국내주식",
+        "ISA",
+        "실계좌",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224531164198",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjZfMjg4/MDAxNzk4MjQ0MTkwNDMz.8PghCVZgCA1HSz-MPbgtOXXu8NtB3DUp6bPdjNHeWK0g.VH4T8-SkEwInpCzXUGDEvnJ7enQGDJX9ZjLpxxh4dnYg.PNG/weekly_chart.png?type=s3"
     }
   ]
 }
