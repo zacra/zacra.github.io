@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -2476,6 +2476,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224531509738",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjZfMjYx/MDAxNzk4MjYwMTMyOTQ2.pv4zYBPqmBhDDd0XJH-t4Q3zfjDNhNCHHtQNWuRnE9cg.YNUrT8iE9EUxEiBGu1otWXCWPiXcA6dQ3eWHvgzFmEsg.PNG/ma_chart.png?type=s3"
+    },
+    {
+      "id": "2026-12-27-sun-kr-superma-66",
+      "date": "2026-12-27",
+      "title": "[게만아 투자 실험실 - 일] +27만원(+0.40%) 대표 연금계좌 파이썬 시스템 투자 66차 운용 체크",
+      "summary": "평가금 +274,015원(+0.40%) · 현재까지 기록된 누적 수익률 약 +19%, 최대 낙폭 MDD 약 −12%",
+      "threads_text": "[게만아 투자 실험실 · 일]\n대표 연금계좌 파이썬 시스템 투자 66차\n\n일주일 간 실계좌 평가금 변화\n68,976,560원 → 69,250,575원\n평가금 +274,015원(+0.40%)\n\n현재까지 기록된 누적 수익률 약 +19%, 최대 낙폭 MDD 약 −12%\n\n서서히 반등을 시도하고 있네요 :)\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "국내주식",
+        "자산배분",
+        "연금",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224532579457",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjdfMTMx/MDAxNzk4MzUzMjYwNjIx.-QXVN8TKaST2eGPoXrHpuzG9lAfD82LoybDzsB5J0o8g.YGgTwkEySJBl8V0dxHOkmlkmvam1eNBYaXjJIn3k_dog.JPEG/account_summary_original.jpg?type=s3"
     }
   ]
 }
