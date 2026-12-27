@@ -30,6 +30,19 @@ OG_TITLE = "게만아 전략 백테스트 비교판 (매월 갱신)"
 OG_DESC = "같은 기간·같은 비용으로 매월 다시 계산한 게만아 전략들의 연복리·MDD·칼마 지수와 그래프."
 
 esc = BS.esc
+# 전략별 검증 보고서 목록(AutobotEx 검증기의 `web --site` 가 더함). 비교판 목록과는 따로다
+_VR = ROOT / "data" / "verify-reports.json"
+REPORTS = json.loads(_VR.read_text(encoding="utf-8")) if _VR.exists() else []
+
+
+def verify_section() -> str:
+    if not REPORTS:
+        return ""
+    cards = "".join(
+        f'<article class="card"><p class="eyebrow">패키지 {esc(r["num"])}번</p><h3><a href="{esc(r["url"])}">{esc(r["title"])}</a></h3>'
+        f'<p>{esc(r["summary"])}</p><p class="muted small-note">자료 기준일 {kdate(r["end"])}</p></article>' for r in REPORTS)
+    return (f'<section id="verify"><h2>전략 검증 보고서</h2>\n<p>전략을 하나씩 골라 비용을 올리고, 매매를 놓치고, 설정값을 흔들며 불리한 조건에서 다시 계산했습니다. '
+            f'위 비교판과 기간·조건이 다르며, 비교판 목록에 없는 전략도 있습니다.</p>\n<div class="grid cards two">{cards}</div>\n</section>\n\n')
 
 
 def pct(v: float, sign: bool = False) -> str:
@@ -48,6 +61,9 @@ def row_pkg(x: dict) -> str:
     if x.get("link"):
         ext = x["link"].startswith("http")
         name = f'<a href="{esc(x["link"])}"' + (' target="_blank" rel="noopener noreferrer"' if ext else "") + f">{name}</a>"
+    for r in REPORTS:
+        if num and r["num"] == num:
+            name += f'<br/><small><a href="{esc(r["url"])}">검증 보고서 보기</a></small>'
     cal = x["calmar"]
     calcls = ' class="bb-good"' if cal >= 1 else ""
     extra = ""
@@ -390,7 +406,7 @@ def main() -> None:
 {table(pkg, "bb-pkg")}
 </section>
 
-<section id="sma"><h2>슈퍼 이동평균 자산배분 예시 포트폴리오 4종</h2>
+{verify_section()}<section id="sma"><h2>슈퍼 이동평균 자산배분 예시 포트폴리오 4종</h2>
 <p>포트폴리오만 정하면 비중과 추세 판단은 전략이 합니다. 한국·미국 각각 균형형과 성장형 예시이며, 같은 슈퍼 이동평균 V3 기본 설정입니다.</p>
 {sma_cards(sma)}
 {table(sma, "bb-sma")}
