@@ -196,6 +196,7 @@ function svg(kind){
   var W=narrow?480:960,H=kind==='cum'?(narrow?340:400):(narrow?220:240),L=narrow?46:58,R=10,T=12,B=26,S=sel();
   var ys=[],lines=[];
   if(kind==='dd')S=S.filter(function(x){return x.points!=='year';});
+  if(kind==='dd'&&sel().length>S.length&&!S.some(function(x){return x.group!=='baseline';})){G[kind]=null;return '<svg viewBox="0 0 '+W+' 96"><text text-anchor="middle" font-size="'+(narrow?17:16)+'" fill="#6b7280"><tspan x="'+W/2+'" y="42">고른 전략은 연말 값만 있어 낙폭 그래프를 그리지 않습니다.</tspan><tspan x="'+W/2+'" y="68">최대 낙폭은 아래 표에 있습니다.</tspan></text></svg>';}
   S.forEach(function(x){var v=series(x,kind);ys=ys.concat(v);lines.push([x,v]);});
   if(!ys.length){G[kind]=null;return '<svg viewBox="0 0 '+W+' '+H+'"><text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="#9aa1ab">위 버튼에서 전략을 골라 주세요</text></svg>';}
   var y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
@@ -366,7 +367,10 @@ def main() -> None:
     chart_data = {"start": start, "end": end,
                   "items": [{k: x[k] for k in ("id", "group", "num", "title", "cagr", "mdd", "calmar", "curve", "points") if k in x} for x in items]}
 
-    yr = [f'{x["num"]}번' for x in items if x.get("points") == "year"]
+    yr = [f'{x["num"]}번' for x in items if x.get("points") == "year" and x["num"] != "S"]
+    ns = sum(x.get("points") == "year" and x["num"] == "S" for x in items)
+    if ns:
+        yr.append(f"슈퍼 이동평균 {ns}종")
     year_note = f" {', '.join(yr)}은 종목 수가 적어 촘촘한 곡선에서 전략 내용이 드러나므로 연말 값만 이었고, 낙폭 그래프에서는 뺐습니다. 최대 낙폭은 표에 있습니다." if yr else ""
     mo = [f'{x["num"]}번' for x in items if x.get("points") == "month"]
     if mo:
