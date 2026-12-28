@@ -182,7 +182,7 @@ items.forEach(function(x){
   b.onclick=function(){on[x.id]=!on[x.id];setTab(null);draw();};btn[x.id]=b;chips.appendChild(b);
 });
 var tabs=[].slice.call(document.querySelectorAll('.bb-tab'));
-var cur='super';
+var cur='pkg';
 function setTab(k){if(k)cur=k;tabs.forEach(function(a){a.setAttribute('aria-selected',a.dataset.k===k?'true':'false');});
   var vis={};PRESET[cur].forEach(function(id){vis[id]=1;});items.forEach(function(x){btn[x.id].hidden=!vis[x.id]&&!on[x.id];});}
 tabs.forEach(function(a){a.onclick=function(){on={};PRESET[a.dataset.k].forEach(function(id){on[id]=true;});setTab(a.dataset.k);draw();};});
@@ -247,7 +247,7 @@ function draw(){
 }
 hook('cum');hook('dd');
 var rw=0;window.addEventListener('resize',function(){var w=document.getElementById('bb-cum').clientWidth;if(Math.abs(w-rw)>40){rw=w;draw();}});
-PRESET.super.forEach(function(id){on[id]=true;});setTab('super');draw();
+PRESET.pkg.forEach(function(id){on[id]=true;});setTab('pkg');draw();
 })();
 </script>"""
 
@@ -265,11 +265,6 @@ def next_month(d: str) -> str:
 
 def summary_cards(pkg: list[dict], sma: list[dict], base: list[dict]) -> str:
     cards = []
-    spy = next((x for x in base if x["id"] == "base_spy"), None)
-    if spy and sma:
-        b = min(sma, key=lambda x: -x["mdd"])
-        cards.append(f'<article><p class="bb-k">낙폭 비교</p><p class="bb-big"><span class="bb-down">{pct(b["mdd"])}</span> vs <span class="bb-down">{pct(spy["mdd"])}</span></p>'
-                     f'<p>슈퍼 이동평균 {esc(b["title"])}의 최대 낙폭과 같은 기간 SPY 단순 보유의 최대 낙폭입니다.</p></article>')
     if pkg:
         n = sum(1 for x in pkg if x["calmar"] >= 1)
         cards.append(f'<article><p class="bb-k">패키지 대표 전략</p><p class="bb-big">{len(pkg)}개 중 {n}개</p>'
@@ -278,6 +273,11 @@ def summary_cards(pkg: list[dict], sma: list[dict], base: list[dict]) -> str:
         nm = (f'{top["num"]}번 ' if top["num"] not in ("", "S") else "") + top["title"]
         cards.append(f'<article><p class="bb-k">칼마 1위</p><p class="bb-big">{top["calmar"]:.2f}</p>'
                      f'<p>{esc(nm)} · 연복리 {pct(top["cagr"])}, 최대 낙폭 {pct(top["mdd"])}</p></article>')
+    spy = next((x for x in base if x["id"] == "base_spy"), None)
+    if spy and sma:
+        b = min(sma, key=lambda x: -x["mdd"])
+        cards.append(f'<article><p class="bb-k">낙폭 비교</p><p class="bb-big"><span class="bb-down">{pct(b["mdd"])}</span> vs <span class="bb-down">{pct(spy["mdd"])}</span></p>'
+                     f'<p>슈퍼 이동평균 {esc(b["title"])}의 최대 낙폭과 같은 기간 SPY 단순 보유의 최대 낙폭입니다.</p></article>')
     return '<div class="bb-sum">' + "".join(cards) + "</div>"
 
 
@@ -401,8 +401,8 @@ def main() -> None:
 
 <section id="chart"><h2 style="margin-top:1.4em">그래프로 먼저 보기</h2>
 <div class="bb-tabs" role="tablist" aria-label="그래프 묶음">
-<button type="button" class="bb-tab" role="tab" data-k="super">슈퍼 이동평균 예시 4종</button>
 <button type="button" class="bb-tab" role="tab" data-k="pkg">패키지 대표 전략 {len(pkg)}개</button>
+<button type="button" class="bb-tab" role="tab" data-k="super">슈퍼 이동평균 예시 4종</button>
 <button type="button" class="bb-tab" role="tab" data-k="all">전체</button>
 </div>
 <p class="muted small-note" style="margin:0">위 묶음을 고른 뒤, 아래 이름을 눌러 하나씩 넣고 뺄 수 있습니다. 점선은 SPY 단순 보유입니다. 그래프 위에 마우스를 올리거나(휴대폰은 누르면) 그날 값이 보입니다.</p>

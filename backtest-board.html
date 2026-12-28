@@ -79,8 +79,8 @@
 
 <section id="chart"><h2 style="margin-top:1.4em">그래프로 먼저 보기</h2>
 <div class="bb-tabs" role="tablist" aria-label="그래프 묶음">
-<button type="button" class="bb-tab" role="tab" data-k="super">슈퍼 이동평균 예시 4종</button>
 <button type="button" class="bb-tab" role="tab" data-k="pkg">패키지 대표 전략 11개</button>
+<button type="button" class="bb-tab" role="tab" data-k="super">슈퍼 이동평균 예시 4종</button>
 <button type="button" class="bb-tab" role="tab" data-k="all">전체</button>
 </div>
 <p class="muted small-note" style="margin:0">위 묶음을 고른 뒤, 아래 이름을 눌러 하나씩 넣고 뺄 수 있습니다. 점선은 SPY 단순 보유입니다. 그래프 위에 마우스를 올리거나(휴대폰은 누르면) 그날 값이 보입니다.</p>
@@ -92,7 +92,7 @@
 </section>
 
 <section id="summary"><h2>이번 달 요약</h2>
-<div class="bb-sum"><article><p class="bb-k">낙폭 비교</p><p class="bb-big"><span class="bb-down">-9.0%</span> vs <span class="bb-down">-24.5%</span></p><p>슈퍼 이동평균 미국 균형형의 최대 낙폭과 같은 기간 SPY 단순 보유의 최대 낙폭입니다.</p></article><article><p class="bb-k">패키지 대표 전략</p><p class="bb-big">11개 중 11개</p><p>칼마 지수 1 이상, 즉 1년 수익이 최대 낙폭보다 컸습니다.</p></article><article><p class="bb-k">칼마 1위</p><p class="bb-big">5.79</p><p>99번 비트코인 이더리움 안전 전략 (업비트) · 연복리 73.8%, 최대 낙폭 -12.7%</p></article></div>
+<div class="bb-sum"><article><p class="bb-k">패키지 대표 전략</p><p class="bb-big">11개 중 11개</p><p>칼마 지수 1 이상, 즉 1년 수익이 최대 낙폭보다 컸습니다.</p></article><article><p class="bb-k">칼마 1위</p><p class="bb-big">5.79</p><p>99번 비트코인 이더리움 안전 전략 (업비트) · 연복리 73.8%, 최대 낙폭 -12.7%</p></article><article><p class="bb-k">낙폭 비교</p><p class="bb-big"><span class="bb-down">-9.0%</span> vs <span class="bb-down">-24.5%</span></p><p>슈퍼 이동평균 미국 균형형의 최대 낙폭과 같은 기간 SPY 단순 보유의 최대 낙폭입니다.</p></article></div>
 <p class="bb-calmar"><b>칼마 지수</b> = 연복리 수익률 ÷ 최대 낙폭. 예를 들어 연 20% 벌면서 최대 -10% 빠졌다면 칼마 2입니다. 1을 넘으면 1년 수익이 최악의 낙폭보다 컸다는 뜻이라, 같은 수익이면 칼마가 높을수록 마음 편한 전략입니다.</p>
 </section>
 
@@ -162,7 +162,7 @@ items.forEach(function(x){
   b.onclick=function(){on[x.id]=!on[x.id];setTab(null);draw();};btn[x.id]=b;chips.appendChild(b);
 });
 var tabs=[].slice.call(document.querySelectorAll('.bb-tab'));
-var cur='super';
+var cur='pkg';
 function setTab(k){if(k)cur=k;tabs.forEach(function(a){a.setAttribute('aria-selected',a.dataset.k===k?'true':'false');});
   var vis={};PRESET[cur].forEach(function(id){vis[id]=1;});items.forEach(function(x){btn[x.id].hidden=!vis[x.id]&&!on[x.id];});}
 tabs.forEach(function(a){a.onclick=function(){on={};PRESET[a.dataset.k].forEach(function(id){on[id]=true;});setTab(a.dataset.k);draw();};});
@@ -227,7 +227,7 @@ function draw(){
 }
 hook('cum');hook('dd');
 var rw=0;window.addEventListener('resize',function(){var w=document.getElementById('bb-cum').clientWidth;if(Math.abs(w-rw)>40){rw=w;draw();}});
-PRESET.super.forEach(function(id){on[id]=true;});setTab('super');draw();
+PRESET.pkg.forEach(function(id){on[id]=true;});setTab('pkg');draw();
 })();
 </script>
 </main><footer class="site-footer"><div class="footer-inner">
