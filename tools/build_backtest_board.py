@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""공개 백테스트 비교판(backtest-board.html)을 data/backtest-board.json 으로 만듭니다.
+"""공개 전략 성적표(backtest-board.html)을 data/backtest-board.json 으로 만듭니다.
 
 자료는 AutobotEx 저장소의 DEV_PublicBacktestBoard_20261219/update.py 가 매월 만듭니다(「깃허브 공개 백테스트 업데이트」).
 이 스크립트는 그 JSON 을 읽어 페이지와 sitemap 날짜만 갱신합니다. 계산 코드는 이 저장소에 없습니다.
@@ -23,14 +23,14 @@ DATA_FILE = ROOT / "data" / "backtest-board.json"
 PAGE_FILE = ROOT / "backtest-board.html"
 SITEMAP_FILE = ROOT / "sitemap.xml"
 URL = "https://zacra.github.io/backtest-board.html"
-TITLE = "게만아 전략 백테스트 비교판 (매월 갱신) | 연복리·MDD·칼마 지수"
+TITLE = "게만아 전략 성적표 | 매월 갱신 백테스트 연복리·MDD·칼마 지수"
 DESC = ("게만아 패키지 대표 전략과 슈퍼 이동평균 자산배분 예시 포트폴리오를 같은 기간·같은 비용으로 매월 다시 백테스트해 "
         "연복리, 최대 낙폭(MDD), 칼마 지수와 수익·낙폭 그래프를 나란히 비교합니다. SPY 단순 보유와도 비교합니다.")
-OG_TITLE = "게만아 전략 백테스트 비교판 (매월 갱신)"
+OG_TITLE = "게만아 전략 성적표 (백테스트 · 매월 갱신)"
 OG_DESC = "같은 기간·같은 비용으로 매월 다시 계산한 게만아 전략들의 연복리·MDD·칼마 지수와 그래프."
 
 esc = BS.esc
-# 전략별 검증 보고서 목록(AutobotEx 검증기의 `web --site` 가 더함). 비교판 목록과는 따로다
+# 전략별 검증 보고서 목록(AutobotEx 검증기의 `web --site` 가 더함). 성적표 목록과는 따로다
 _VR = ROOT / "data" / "verify-reports.json"
 REPORTS = json.loads(_VR.read_text(encoding="utf-8")) if _VR.exists() else []
 
@@ -42,7 +42,7 @@ def verify_section() -> str:
         f'<article class="card"><p class="eyebrow">패키지 {esc(r["num"])}번</p><h3><a href="{esc(r["url"])}">{esc(r["title"])}</a></h3>'
         f'<p>{esc(r["summary"])}</p><p class="muted small-note">자료 기준일 {kdate(r["end"])}</p></article>' for r in REPORTS)
     return (f'<section id="verify"><h2>전략 검증 보고서</h2>\n<p>전략을 하나씩 골라 비용을 올리고, 매매를 놓치고, 설정값을 흔들며 불리한 조건에서 다시 계산했습니다. '
-            f'위 비교판과 기간·조건이 다릅니다.</p>\n<div class="grid cards two">{cards}</div>\n</section>\n\n')
+            f'위 성적표와 기간·조건이 다릅니다.</p>\n<div class="grid cards two">{cards}</div>\n</section>\n\n')
 
 
 def pct(v: float, sign: bool = False) -> str:
@@ -304,13 +304,13 @@ def make_image(d: dict, pkg: list[dict], sma: list[dict], base: list[dict]) -> b
     im = Image.new("RGB", (W, H), "white")
     dr = ImageDraw.Draw(im)
     dark, muted, red, blue, gold, soft = "#1f2430", "#6b7280", "#d93025", "#1f5fd1", "#b7791f", "#f3f4f8"
-    dr.text((90, 60), "게만아 전략 백테스트 비교판", font=F(62), fill=dark)
-    tw = dr.textlength("게만아 전략 백테스트 비교판", font=F(62))
+    dr.text((90, 60), "게만아 전략 성적표", font=F(62), fill=dark)
+    tw = dr.textlength("게만아 전략 성적표", font=F(62))
     badge = f"{month_label(d['updated'])} 갱신"
     bw = dr.textlength(badge, font=F(34)) + 44
     dr.rounded_rectangle((90 + tw + 28, 66, 90 + tw + 28 + bw, 126), radius=30, fill="#0f766e")
     dr.text((90 + tw + 50, 77), badge, font=F(34), fill="white")
-    dr.text((90, 160), f"같은 기간 {kdate(d['start'])} ~ {kdate(d['end'])} (미국장 {d['bars']:,}거래일), 매매마다 비용 0.15%, 세금 제외", font=F(34), fill=muted)
+    dr.text((90, 160), f"백테스트 {kdate(d['start'])} ~ {kdate(d['end'])} (미국장 {d['bars']:,}거래일), 매매마다 비용 0.15%, 세금 제외", font=F(34), fill=muted)
     dr.text((90, 210), "칼마 지수 = 연복리 수익률 / 최대 낙폭(MDD).  1을 넘으면 낙폭보다 1년 수익이 큽니다", font=F(34), fill=muted)
     y = 270
     cols = [(110, "번호", "l"), (240, "전략", "l"), (1040, "대상", "l"), (1345, "연복리", "r"), (1525, "MDD", "r"), (1690, "칼마", "r")]
@@ -383,10 +383,10 @@ def main() -> None:
                '<p class="muted small-note">새 버전은 지난 자료에서 드러난 약점을 고쳐 만든 것이라, 같은 과거 기간에서는 성적이 좋게 나오는 면이 있습니다.</p>\n</section>\n\n') if chg else ""
 
     body = f"""<main id="main">
-<div class="breadcrumb"><a href="/">홈</a> › <a href="/strategies.html">전략 카탈로그</a> › 백테스트 비교판</div>
-<p class="eyebrow">매월 갱신 · 같은 기간 · 같은 비용</p>
-<h1>게만아 전략 백테스트 비교판</h1>
-<p class="lead">게만아 전략들을 <strong>같은 기간, 같은 비용</strong>으로 매달 다시 계산해 한 그래프에 겹쳐 봅니다. 전략 목록은 정해 두고 쓰며, 결과가 나빠졌다고 빼지 않습니다. 전략에 새 버전이 나와 바꿀 때는 <a href="#changes">바꾼 기록</a>을 남깁니다.</p>
+<div class="breadcrumb"><a href="/">홈</a> › <a href="/strategies.html">전략 카탈로그</a> › 전략 성적표</div>
+<p class="eyebrow">백테스트 · 매월 갱신 · 같은 기간 · 같은 비용</p>
+<h1>게만아 전략 성적표</h1>
+<p class="lead">게만아 전략들을 <strong>같은 기간, 같은 비용</strong>으로 매달 다시 계산하는 백테스트 결과입니다. 전략 목록은 정해 두고 쓰며, 결과가 나빠졌다고 빼지 않습니다. 전략에 새 버전이 나와 바꿀 때는 <a href="#changes">바꾼 기록</a>을 남깁니다.</p>
 <div class="bb-update" role="note" aria-label="갱신 정보">
 <p class="bb-month" style="margin:0"><small>이번 결과</small>{month_label(updated)} 갱신본</p>
 <dl>
@@ -397,7 +397,7 @@ def main() -> None:
 </dl></div>
 <div class="bb-live"><p><b>여기 나온 전략은 제가 직접 투자하고 있습니다.</b> 실제 계좌를 매일 블로그에 공개하고 있으니, 백테스트 숫자와 함께 실제 운용 모습도 확인해 보세요.</p>
 <p class="bb-live-links"><a class="btn" href="/investment-lab.html">투자 실험실 (실계좌 매일 기록) →</a><a class="btn" href="https://m.site.naver.com/1TgXn" target="_blank" rel="noopener noreferrer">월간 결산 보기 →</a></p>
-<p class="muted small-note">※ 공개 계좌는 여러 전략과 운용 조건이 함께 반영된 개인 투자 사례라, 이 비교판의 백테스트 숫자와 같지 않으며 미래 수익을 보장하지 않습니다.</p></div>
+<p class="muted small-note">※ 공개 계좌는 여러 전략과 운용 조건이 함께 반영된 개인 투자 사례라, 이 성적표의 백테스트 숫자와 같지 않으며 미래 수익을 보장하지 않습니다.</p></div>
 
 <section id="chart"><h2 style="margin-top:1.4em">그래프로 먼저 보기</h2>
 <div class="bb-tabs" role="tablist" aria-label="그래프 묶음">
