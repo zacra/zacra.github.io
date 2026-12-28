@@ -62,7 +62,7 @@ def row_pkg(x: dict) -> str:
         ext = x["link"].startswith("http")
         name = f'<a href="{esc(x["link"])}"' + (' target="_blank" rel="noopener noreferrer"' if ext else "") + f">{name}</a>"
     for r in REPORTS:
-        if num and r["num"] == num:
+        if num and num in r.get("nums", [r["num"]]):
             name += f'<br/><small><a href="{esc(r["url"])}">검증 보고서 보기</a></small>'
     cal = x["calmar"]
     calcls = ' class="bb-good"' if cal >= 1 else ""

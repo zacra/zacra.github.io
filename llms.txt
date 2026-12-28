@@ -70,6 +70,7 @@
 - 전략 백테스트 비교판(매월 갱신, 같은 기간·같은 비용으로 패키지 대표 전략 9개·슈퍼 이동평균 예시 포트 4종·SPY의 연복리·MDD·칼마 비교): https://zacra.github.io/backtest-board.html
 - 112번 코스닥피레인 주도시장전략 검증 보고서(코스피·코스닥 레버리지와 인버스 ETF 네 개를 쓰는 전략. 비용, 놓친 매매, 설정값, 투자 금액을 바꿔 가며 버틴 부분과 무너진 부분을 적었습니다): https://zacra.github.io/verify/112.html
 - 102번 코인 더블 이동평균 검증 보고서(업비트 대형 코인 10개를 현물로 사고파는 전략. 비용과 설정값에 더해 코인 목록과 하루 기준 시각까지 바꿔 가며 버틴 부분과 무너진 부분을 적었습니다): https://zacra.github.io/verify/102.html
+- 109 + 110번 바이낸스 국면 돌파 + 업비트 급등 숏 검증 보고서(바이낸스 선물 계좌 하나로 두 전략을 돌린 결과. 1분 거래대금과 호가를 넣어 주문을 다시 체결시키고, 코인 목록과 레버리지, 설정값까지 바꿔 봤습니다): https://zacra.github.io/verify/109-110.html
 - 최신 콘텐츠 목록: https://zacra.github.io/package-content-guide.html
 - 업데이트 노트(패키지 추가·전략 업데이트·Starter 지원 증권사·공식 가이드 변경, 날짜별): https://zacra.github.io/updates.html
 
