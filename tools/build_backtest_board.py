@@ -42,7 +42,7 @@ def verify_section() -> str:
         f'<article class="card"><p class="eyebrow">패키지 {esc(r["num"])}번</p><h3><a href="{esc(r["url"])}">{esc(r["title"])}</a></h3>'
         f'<p>{esc(r["summary"])}</p><p class="muted small-note">자료 기준일 {kdate(r["end"])}</p></article>' for r in REPORTS)
     return (f'<section id="verify"><h2>전략 검증 보고서</h2>\n<p>전략을 하나씩 골라 비용을 올리고, 매매를 놓치고, 설정값을 흔들며 불리한 조건에서 다시 계산했습니다. '
-            f'위 비교판과 기간·조건이 다르며, 비교판 목록에 없는 전략도 있습니다.</p>\n<div class="grid cards two">{cards}</div>\n</section>\n\n')
+            f'위 비교판과 기간·조건이 다릅니다.</p>\n<div class="grid cards two">{cards}</div>\n</section>\n\n')
 
 
 def pct(v: float, sign: bool = False) -> str:
@@ -223,7 +223,7 @@ function hook(kind){
   function move(e){var g=G[kind];if(!g)return;var sv=box.querySelector('svg'),r=sv.getBoundingClientRect();
     var px=(e.clientX-r.left)/r.width*g.W;if(px<g.L||px>g.W-g.R){hide();return;}
     var tv=t0+(px-g.L)/(g.W-g.L-g.R)*(t1-t0);
-    var rows=g.lines.map(function(l){var i=nearest(l[0].T,tv),v=l[1][i];return [l[0],kind==='cum'?(Math.exp(v)-1)*100:v,l[0].points==='year'?' ('+fmtDate(l[0].T[i])+' 값)':''];});
+    var rows=g.lines.map(function(l){var i=nearest(l[0].T,tv),v=l[1][i];return [l[0],kind==='cum'?(Math.exp(v)-1)*100:v,l[0].points?' ('+fmtDate(l[0].T[i])+' 값)':''];});
     rows.sort(function(a,b){return b[1]-a[1];});
     var cx=g.X(tv);var cr=sv.querySelector('.bb-cross');cr.setAttribute('x1',cx);cr.setAttribute('x2',cx);cr.setAttribute('opacity','.35');
     tip.innerHTML='<b>'+fmtDate(tv)+(kind==='cum'?' · 처음 대비':' · 고점 대비')+'</b>'+rows.map(function(r){return '<span><em style="font-style:normal"><i style="background:'+r[0].color+'"></i>'+label(r[0])+r[2]+'</em><strong>'+(r[1]>0?'+':'')+r[1].toFixed(1)+'%</strong></span>';}).join('');
@@ -368,12 +368,21 @@ def main() -> None:
 
     yr = [f'{x["num"]}번' for x in items if x.get("points") == "year"]
     year_note = f" {', '.join(yr)}은 종목 수가 적어 촘촘한 곡선에서 전략 내용이 드러나므로 연말 값만 이었고, 낙폭 그래프에서는 뺐습니다. 최대 낙폭은 표에 있습니다." if yr else ""
+    mo = [f'{x["num"]}번' for x in items if x.get("points") == "month"]
+    if mo:
+        year_note += f" {', '.join(mo)}은 달마다 마지막 거래일 값만 이어서, 달 중간에 빠졌다가 회복한 낙폭은 그래프에 덜 깊게 보입니다."
+    chg = "".join(
+        f'<li><b>{kdate(c["date"])}</b>: ' + ", ".join(f'{esc(r["old"])} → {esc(r["new"])}' for r in c["rows"])
+        + ". 바꾸기 전 버전의 성적은 " + ", ".join(f'{esc(r["old"])} 연복리 {pct(r["cagr"])} · MDD {pct(r["mdd"])}' for r in c["rows"])
+        + f'였습니다({kdate(c["end"])} 기준).</li>' for c in d.get("changes", []))
+    changes = (f'<section id="changes"><h2>전략 목록을 바꾼 기록</h2>\n<ul class="check">{chg}</ul>\n'
+               '<p class="muted small-note">새 버전은 지난 자료에서 드러난 약점을 고쳐 만든 것이라, 같은 과거 기간에서는 성적이 좋게 나오는 면이 있습니다.</p>\n</section>\n\n') if chg else ""
 
     body = f"""<main id="main">
 <div class="breadcrumb"><a href="/">홈</a> › <a href="/strategies.html">전략 카탈로그</a> › 백테스트 비교판</div>
 <p class="eyebrow">매월 갱신 · 같은 기간 · 같은 비용</p>
 <h1>게만아 전략 백테스트 비교판</h1>
-<p class="lead">게만아 전략들을 <strong>같은 기간, 같은 비용</strong>으로 매달 다시 계산해 한 그래프에 겹쳐 봅니다. 전략 목록은 고정이라 결과가 나빠진 달에도 빼지 않습니다.</p>
+<p class="lead">게만아 전략들을 <strong>같은 기간, 같은 비용</strong>으로 매달 다시 계산해 한 그래프에 겹쳐 봅니다. 전략 목록은 정해 두고 쓰며, 결과가 나빠졌다고 빼지 않습니다. 전략에 새 버전이 나와 바꿀 때는 <a href="#changes">바꾼 기록</a>을 남깁니다.</p>
 <div class="bb-update" role="note" aria-label="갱신 정보">
 <p class="bb-month" style="margin:0"><small>이번 결과</small>{month_label(updated)} 갱신본</p>
 <dl>
@@ -422,7 +431,7 @@ def main() -> None:
 {table(base, "bb-base")}
 </section>
 
-<section id="method"><h2>어떻게 계산했나요</h2>
+{changes}<section id="method"><h2>어떻게 계산했나요</h2>
 <ul class="bb-meta"><li>미국장 최근 {d["bars"]:,}거래일</li><li>매매마다 비용 0.15%</li><li>코인 선물은 패키지 기본 비용</li><li>세금 제외</li></ul>
 <ul class="check">
 <li>각 전략의 <b>패키지 백테스트 파일을 기본 설정 그대로</b> 실행했습니다. 바꾼 것은 기간, 비용, 그리고 이름에 적은 레버리지뿐입니다.</li>

@@ -709,10 +709,11 @@
       "category": "자산배분",
       "market": "국내 ETF",
       "assets": "공격 자산 4종 및 금·원유·달러선물 ETF",
-      "summary": "TIP의 모멘텀 점수로 시장 위험을 판단하고, 양수일 때 공격 자산 중 이동평균 모멘텀이 가장 높은 ETF에 투자하는 구조의 한국형 자산배분 전략입니다.",
+      "summary": "TIP의 모멘텀 점수로 시장 위험을 판단하고, 양수일 때 공격 자산 중 이동평균 모멘텀이 가장 높은 ETF에 투자하는 구조의 한국형 자산배분 전략입니다. 낙폭을 줄인 V2 백테스트와 봇이 함께 들어 있습니다.",
       "cycle": "평일 1회 점검·월 단위",
       "urls": [
-        "https://blog.naver.com/zacra/223403166183"
+        "https://blog.naver.com/zacra/223403166183",
+        "https://blog.naver.com/zacra/224533422653"
       ],
       "post_date": "20240402",
       "rank": 13
