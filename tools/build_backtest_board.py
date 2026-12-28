@@ -195,6 +195,7 @@ function svg(kind){
   var narrow=document.getElementById('bb-cum').clientWidth<600;
   var W=narrow?480:960,H=kind==='cum'?(narrow?340:400):(narrow?220:240),L=narrow?46:58,R=10,T=12,B=26,S=sel();
   var ys=[],lines=[];
+  if(kind==='dd')S=S.filter(function(x){return x.points!=='year';});
   S.forEach(function(x){var v=series(x,kind);ys=ys.concat(v);lines.push([x,v]);});
   if(!ys.length){G[kind]=null;return '<svg viewBox="0 0 '+W+' '+H+'"><text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="#9aa1ab">위 버튼에서 전략을 골라 주세요</text></svg>';}
   var y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
@@ -222,10 +223,10 @@ function hook(kind){
   function move(e){var g=G[kind];if(!g)return;var sv=box.querySelector('svg'),r=sv.getBoundingClientRect();
     var px=(e.clientX-r.left)/r.width*g.W;if(px<g.L||px>g.W-g.R){hide();return;}
     var tv=t0+(px-g.L)/(g.W-g.L-g.R)*(t1-t0);
-    var rows=g.lines.map(function(l){var i=nearest(l[0].T,tv),v=l[1][i];return [l[0],kind==='cum'?(Math.exp(v)-1)*100:v];});
+    var rows=g.lines.map(function(l){var i=nearest(l[0].T,tv),v=l[1][i];return [l[0],kind==='cum'?(Math.exp(v)-1)*100:v,l[0].points==='year'?' ('+fmtDate(l[0].T[i])+' 값)':''];});
     rows.sort(function(a,b){return b[1]-a[1];});
     var cx=g.X(tv);var cr=sv.querySelector('.bb-cross');cr.setAttribute('x1',cx);cr.setAttribute('x2',cx);cr.setAttribute('opacity','.35');
-    tip.innerHTML='<b>'+fmtDate(tv)+(kind==='cum'?' · 처음 대비':' · 고점 대비')+'</b>'+rows.map(function(r){return '<span><em style="font-style:normal"><i style="background:'+r[0].color+'"></i>'+label(r[0])+'</em><strong>'+(r[1]>0?'+':'')+r[1].toFixed(1)+'%</strong></span>';}).join('');
+    tip.innerHTML='<b>'+fmtDate(tv)+(kind==='cum'?' · 처음 대비':' · 고점 대비')+'</b>'+rows.map(function(r){return '<span><em style="font-style:normal"><i style="background:'+r[0].color+'"></i>'+label(r[0])+r[2]+'</em><strong>'+(r[1]>0?'+':'')+r[1].toFixed(1)+'%</strong></span>';}).join('');
     tip.style.display='block';var wr=wrap.getBoundingClientRect(),x=e.clientX-wr.left,w=tip.offsetWidth;
     tip.style.left=(x+16+w>wr.width?Math.max(4,x-16-w):x+16)+'px';tip.style.top='40px';}
   function hide(){tip.style.display='none';var sv=box.querySelector('svg .bb-cross');if(sv)sv.setAttribute('opacity','0');}
@@ -363,7 +364,10 @@ def main() -> None:
           "author": {"@type": "Person", "name": "게만아", "url": "https://zacra.github.io/about.html"}}
     jsonld = json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
     chart_data = {"start": start, "end": end,
-                  "items": [{k: x[k] for k in ("id", "group", "num", "title", "cagr", "mdd", "calmar", "curve")} for x in items]}
+                  "items": [{k: x[k] for k in ("id", "group", "num", "title", "cagr", "mdd", "calmar", "curve", "points") if k in x} for x in items]}
+
+    yr = [f'{x["num"]}번' for x in items if x.get("points") == "year"]
+    year_note = f" {', '.join(yr)}은 종목 수가 적어 촘촘한 곡선에서 전략 내용이 드러나므로 연말 값만 이었고, 낙폭 그래프에서는 뺐습니다. 최대 낙폭은 표에 있습니다." if yr else ""
 
     body = f"""<main id="main">
 <div class="breadcrumb"><a href="/">홈</a> › <a href="/strategies.html">전략 카탈로그</a> › 백테스트 비교판</div>
@@ -393,7 +397,7 @@ def main() -> None:
 <div class="bb-chart"><h3>얼마나 불어났나 (누적 수익)</h3><p class="bb-sub">처음 투자한 돈 대비 몇 % 늘었는지입니다. 세로 눈금은 로그라 수익이 큰 전략도 함께 보입니다.</p><div id="bb-cum"></div><div class="bb-tip"></div></div>
 <div class="bb-chart"><h3>얼마나 빠졌나 (고점 대비 낙폭)</h3><p class="bb-sub">0%에 붙어 있을수록 덜 흔들린 것입니다. 가장 깊이 내려간 곳이 최대 낙폭(MDD)입니다.</p><div id="bb-dd"></div><div class="bb-tip"></div></div>
 <div class="table-wrap bb-legend-table" id="bb-legend"></div>
-<p class="muted small-note">그래프는 주 단위 점이라 표의 숫자(매일 평가금 기준)와 조금 다를 수 있습니다.</p>
+<p class="muted small-note">그래프는 주 단위 점이라 표의 숫자(매일 평가금 기준)와 조금 다를 수 있습니다.{year_note}</p>
 </section>
 
 <section id="summary"><h2>이번 달 요약</h2>
