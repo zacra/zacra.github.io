@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -2521,6 +2521,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224534232728",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjhfNjEg/MDAxNzk4NDQ2MzE2ODQ4.a2HsPGHZ8txqDQfBAxKPoje8FzfLFAjwmQdNch6VvfYg.hRTnbFkoIs9iuJyKbCZJgNRMC10Ym0boamQ9GcTDTAgg.PNG/ranking_week17.png?type=s3"
+    },
+    {
+      "id": "2026-12-29-tue-coinone-bots3-16",
+      "date": "2026-12-29",
+      "title": "[게만아 투자 실험실 - 화] +0원(+0.00%) 비트코인 이더리움 안전전략 16차 체크",
+      "summary": "평가금 +0원(+0.00%) · 현재까지 기록된 누적 수익률 약 +2%, 최대 낙폭 MDD 약 -1%",
+      "threads_text": "[게만아 투자 실험실 · 화]\n비트코인 이더리움 안전전략 16차\n\n일주일 간 실계좌 평가금 변화\n2,978,814원 → 2,978,814원\n평가금 +0원(+0.00%)\n\n현재까지 기록된 누적 수익률 약 +2%, 최대 낙폭 MDD 약 -1%\n\n이런 약세 구간에서는\n현금 100%보유 하는 것이\n비트코인에 투자하는 올바른 방법입니다.\n존버는 고통스러우니까요.\n그리고 하락이 끝났을 때\n비트코인 존버보다 더 큰 수익을 낼 수 있는 구조니깐\n비트코인 투자의 정석이라고 감히 말해볼 수 있을 것 같습니다.\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "코인",
+        "전략대결",
+        "실계좌",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224535001352",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjlfMTc4/MDAxNzk4NTA1MzY1NjIy.UYOZoYNF-Y23aFTElZNSeLmtDqfi4o_8xjinfBiTnm4g.r3amXu5Tas6uJNuBS5DZRW2cJL4SSBrzcOCncGZ5sd0g.PNG/bt_chart.png?type=s3"
     }
   ]
 }
