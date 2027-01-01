@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "entries": [
     {
       "id": "2026-09-28-mon-tqqq-soxl-36",
@@ -2626,6 +2626,21 @@
       ],
       "url": "https://blog.naver.com/zacra/224538355467",
       "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMzFfMjMz/MDAxNzk4NjgyMzQ1ODU5.ZcDPzGzycCXTQfEYwAQw1qixUcbCHqW1kqieF-qlPVwg.s5eU-1bz5sk8vHBDHbpP-dkc9172Gjh9SvpzrvSnRDsg.PNG/ma_chart.png?type=s3"
+    },
+    {
+      "id": "2027-01-01-fri-superma-us-67",
+      "date": "2027-01-01",
+      "title": "[게만아 투자 실험실 - 금] -37만원(-0.69%) 미국 주식 전략 67차 운용 기록",
+      "summary": "평가금 -373,007원(-0.69%) · 현재까지 기록된 누적 수익률 약 -7%",
+      "threads_text": "[게만아 투자 실험실 · 금]\n미국 주식 슈퍼 이동평균 자산배분 67차\n\n일주일 간 실계좌 평가금 변화\n54,215,486원 → 53,842,479원\n평가금 -373,007원(-0.69%)\n\n현재까지 기록된 누적 수익률 약 -7%\n이번 주는 소폭 하락했네요.\n\n※ 현재 평가금 기준 기록이며 미래 성과를 의미하지 않습니다.",
+      "tags": [
+        "미국주식",
+        "자산배분",
+        "실계좌",
+        "파이썬자동매매"
+      ],
+      "url": "https://blog.naver.com/zacra/224539401030",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNzAxMDFfMTI0/MDAxNzk4Nzg0MTAxNDY5.9EIhW25NBdbzRjklMrvXITWrRGhb5aggXrgXGT7Eexgg.E1JIcPRBcHehJpRG_-Ucb84v7s8rd1xwRR-lQnL_bk4g.PNG/bt_chart.png?type=s3"
     }
   ]
 }
